@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Support for the Mac App Store edition: what the app does, answers to the first questions, how to reset it, and how to report a problem.">
+<title>Ultrawide — Support</title>
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light dark;
+      --paper: #fbfaf8;
+      --ink: #1b1a18;
+      --ink-soft: #54524d;
+      --ink-faint: #86837c;
+      --rule: rgba(27, 26, 24, .12);
+      --rule-soft: rgba(27, 26, 24, .08);
+      --accent: #2c5aa0;
+      --accent-soft: rgba(44, 90, 160, .15);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131312;
+        --ink: #e9e6e0;
+        --ink-soft: #a5a199;
+        --ink-faint: #7d7a73;
+        --rule: rgba(233, 230, 224, .15);
+        --rule-soft: rgba(233, 230, 224, .09);
+        --accent: #8fb3e6;
+        --accent-soft: rgba(143, 179, 230, .18);
+      }
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent-soft); }
+    .page { max-width: 40rem; margin: 0 auto; padding-inline: 24px; padding-block: 0 72px; }
+    .masthead { padding-block: clamp(26px, 6vh, 48px) 0; font-size: .8125rem; }
+    .masthead a { color: var(--ink-faint); text-decoration: none; }
+    .masthead a:hover { color: var(--accent); }
+    h1 {
+      margin: clamp(38px, 7.5vh, 68px) 0 0;
+      font-size: clamp(2.05rem, 6.2vw, 2.7rem);
+      font-weight: 600;
+      letter-spacing: -.022em;
+      line-height: 1.06;
+    }
+    h1 .app {
+      display: block;
+      margin: 0 0 .4rem;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .page--home h1 { margin-top: clamp(64px, 13vh, 116px); }
+    .meta { margin: .95rem 0 0; font-size: .8125rem; color: var(--ink-faint); }
+    .lede { margin: 1.7rem 0 0; font-size: 1.125rem; line-height: 1.55; }
+    section { margin-top: 2.6rem; padding-top: 1.5rem; border-top: 1px solid var(--rule-soft); }
+    h2 { margin: 0 0 .85rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.006em; line-height: 1.35; }
+    p { margin: 0 0 .9rem; }
+    p:last-child { margin-bottom: 0; }
+    p.note { margin-top: .9rem; }
+    strong { font-weight: 600; }
+    ul { margin: 0 0 .9rem; padding-left: 1.15rem; }
+    li { margin: 0 0 .4rem; }
+    li::marker { color: var(--ink-faint); }
+    dl { margin: 0; display: grid; grid-template-columns: 10.5rem 1fr; column-gap: 1.75rem; row-gap: .9rem; }
+    dt { font-weight: 600; }
+    dd { margin: 0; color: var(--ink-soft); }
+    dl.qa { display: block; }
+    dl.qa dt { margin-top: 1.45rem; }
+    dl.qa dt:first-of-type { margin-top: 0; }
+    dl.qa dd { margin: .3rem 0 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .875em; color: var(--ink-soft); overflow-wrap: anywhere; }
+    .path {
+      margin: 1rem 0;
+      padding-left: 1.05rem;
+      border-left: 1px solid var(--rule);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .8125rem;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      overflow-wrap: break-word;
+    }
+    .path span { display: block; padding-left: 1.3rem; text-indent: -1.3rem; }
+    .path .leaf { padding-left: 3.9rem; }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+      text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    a:hover { text-decoration-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    footer {
+      margin-top: 3.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.5rem;
+      justify-content: space-between;
+      font-size: .8125rem;
+      color: var(--ink-faint);
+    }
+    footer a { color: var(--ink-faint); text-decoration-color: var(--rule); }
+    footer a:hover { color: var(--accent); }
+    footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+    @media (max-width: 40rem) {
+      dl { grid-template-columns: 1fr; row-gap: 0; }
+      dt { margin-top: 1.05rem; }
+      dt:first-of-type { margin-top: 0; }
+      dl.qa dt { margin-top: 1.45rem; }
+    }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="masthead"><a href="../../">Michael van Dijk</a></p>
+
+  <h1><span class="app">Ultrawide</span>Support</h1>
+  <p class="meta">Mac App Store edition · macOS 13 or later</p>
+
+  <p class="lede">A menu-bar app for external displays. It lists the sharper sizes your display
+  already reports but macOS leaves out, adjusts brightness, contrast, warmth and black level in
+  software per display, saves the screen arrangements you use at a given desk, and can warm and
+  dim your displays on a daylight schedule.</p>
+
+  <section>
+    <h2>First questions</h2>
+    <dl class="qa">
+      <dt>The display looks wrong — too dark, too warm, washed out.</dt>
+      <dd>Open the menu bar icon and choose <strong>Reset Display Colors…</strong>. That puts the
+        display's own colour tables back straight away. Appearance is adjusted in software, so
+        nothing has been changed on the monitor itself and nothing needs uninstalling.</dd>
+
+      <dt>The size I want isn't in the list.</dt>
+      <dd>The app can only offer sizes your display already publishes to macOS — it lists them,
+        it does not invent them. If a size is missing, the display is not reporting it, and often
+        it is the path in between: a dock, a hub, an adapter or a cable that cannot carry the
+        bandwidth will cut the list short. Connecting the display directly, or using a different
+        cable or port, is usually what brings the missing sizes back.</dd>
+
+      <dt>A size change left the screen unreadable.</dt>
+      <dd>Do nothing. The keep-or-revert countdown puts the previous size back on its own if you
+        cannot confirm it. If macOS has not visually settled afterwards, disconnect and reconnect
+        the display, or open System Settings → Displays.</dd>
+
+      <dt>A saved configuration didn't apply.</dt>
+      <dd>Every display in that configuration has to be connected. If one of them is missing —
+        or arrives a moment late, which happens over a dock or a daisy chain — the configuration
+        is refused rather than applied halfway. Reconnect everything, then pick it again.</dd>
+
+      <dt>A control is greyed out.</dt>
+      <dd>That display does not support it. Controls a display cannot do are shown as unavailable
+        rather than guessed at.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Starting fresh</h2>
+    <p>To return the app to its factory state, quit it, delete its container folder, and open it
+    again:</p>
+    <div class="path">
+      <span>~/Library/Containers/nl.michaelvandijk.ultrawide/</span>
+    </div>
+    <p>That removes your saved configurations, appearance values and schedule — everything the
+    app has ever stored is in there, and nothing of it lives anywhere else. Deleting the app
+    itself removes the same folder.</p>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <p>macOS 13 Ventura or later, on any Mac. The sharper sizes apply to external displays;
+    appearance adjustment works on any display macOS reports. No permissions are requested and
+    no setup is needed.</p>
+  </section>
+
+  <section>
+    <h2>Report a problem</h2>
+    <!-- SUPPORT_EMAIL: add a public support email address here when one exists, as a second route alongside Issues. -->
+    <p>Open an issue on
+    <a href="https://github.com/michaelvd2/michaelvd2.github.io/issues/new">GitHub</a>. It is
+    read by a real person. A GitHub account is needed to post, and what you write there is
+    public — so leave out anything you would rather not publish.</p>
+    <p>This edition writes no log files, so there is nothing to attach. What helps instead:</p>
+    <ul>
+      <li>your macOS version and Mac model;</li>
+      <li>the display's make and model, and what it is connected through — port, cable, dock;</li>
+      <li>the size and refresh rate you picked, exactly as the menu shows them;</li>
+      <li>whether mirroring was on, and whether another display utility was running;</li>
+      <li>the version and build from the app's About window;</li>
+      <li>whether the display was reconnected, or the Mac slept, between the last time it worked
+        and the problem;</li>
+      <li>the shortest sequence of steps that brings it back.</li>
+    </ul>
+    <p>Before attaching a screenshot, have a look at what is in it: display identities and screen
+    geometry can be visible. See the <a href="../privacy/">privacy page</a> for what the app
+    stores and where.</p>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="../privacy/">Privacy</a>
+      <a href="../../">All apps</a>
+    </nav>
+    <span>© 2026 Michael van Dijk</span>
+  </footer>
+
+</div>
+</body>
+</html>
