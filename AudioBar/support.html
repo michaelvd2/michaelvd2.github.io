@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AudioBar Support - macOS menu bar volume mixer</title>
+  <meta name="description" content="Support information for AudioBar, a macOS menu bar app for source volume control and local system EQ.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://michaelvd2.github.io/AudioBar/support.html">
+  <style>
+    body { max-width: 760px; margin: 48px auto; padding: 0 20px; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #171914; }
+    h1, h2 { line-height: 1.2; }
+    a { color: #1f6f5b; }
+  </style>
+</head>
+<body>
+  <h1>AudioBar Support</h1>
+  <p>AudioBar is a macOS menu bar app for source volume control and local system EQ.</p>
+  <h2>Permissions</h2>
+  <p>The App Store edition uses system audio capture for local EQ and source playback controls. It does not request Automation, Accessibility, or Input Monitoring permission.</p>
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li>If the EQ does not start, confirm macOS granted system audio capture permission and relaunch AudioBar.</li>
+    <li>App sliders adjust audio produced by that app. macOS notification sounds can be rendered separately; use Alerts &amp; Sounds to change the shared notification volume for all apps.</li>
+    <li>While a microphone is in use, source audio controls may pause to preserve the native call audio path. Pending or unavailable controls are shown in the interface.</li>
+    <li>Unsupported channel layouts leave native playback available. A connected source with an active volume or mute setting keeps its processing route armed for short sounds.</li>
+    <li>AudioBar requires macOS 14.2 or newer. The App Store build contains Apple Silicon and Intel versions.</li>
+  </ul>
+  <h2>Contact</h2>
+  <p>Support contact: <a href="mailto:michaelvd3@gmail.com">michaelvd3@gmail.com</a></p>
+  <p>Privacy policy: <a href="privacy.html">AudioBar Privacy Policy</a></p>
+</body>
+</html>

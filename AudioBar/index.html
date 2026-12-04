@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AudioBar - macOS source mixer, stereo balance, and EQ</title>
+  <meta name="description" content="AudioBar is a macOS menu bar app for source playback volume, mute, L/R balance, mono/stereo control, shared alerts, and manual system EQ.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#1f6f5b">
+  <link rel="canonical" href="https://michaelvd2.github.io/AudioBar/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://michaelvd2.github.io/AudioBar/sitemap.xml">
+  <link rel="icon" href="assets/app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AudioBar">
+  <meta property="og:title" content="AudioBar - macOS source mixer">
+  <meta property="og:description" content="A macOS menu bar app for source playback volume, mute, L/R balance, mono/stereo control, shared alerts, and manual system EQ.">
+  <meta property="og:url" content="https://michaelvd2.github.io/AudioBar/">
+  <meta property="og:image" content="https://michaelvd2.github.io/AudioBar/assets/overview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AudioBar - macOS source mixer">
+  <meta name="twitter:description" content="A macOS menu bar app for source playback volume, mute, L/R balance, mono/stereo control, shared alerts, and manual system EQ.">
+  <meta name="twitter:image" content="https://michaelvd2.github.io/AudioBar/assets/overview.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AudioBar",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 14.2 or newer",
+      "description": "AudioBar is a macOS menu bar app for source playback volume, mute, L/R balance, mono/stereo control, shared alerts, and manual system EQ.",
+      "url": "https://michaelvd2.github.io/AudioBar/",
+      "downloadUrl": "https://apps.apple.com/nl/app/audiobar-volume-mixer-eq/id6779122908",
+      "softwareVersion": "0.1.7",
+      "image": "https://michaelvd2.github.io/AudioBar/assets/overview.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Michael van Dijk"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f8f6;
+      --ink: #171914;
+      --muted: #62675d;
+      --line: #d9ddd3;
+      --panel: #ffffff;
+      --accent: #1f6f5b;
+      --accent-ink: #ffffff;
+      --warn: #7a5a11;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11130f;
+        --ink: #f1f3ec;
+        --muted: #a3aa9a;
+        --line: #30362c;
+        --panel: #191d16;
+        --accent: #4fb995;
+        --accent-ink: #08110d;
+        --warn: #e2bd58;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(940px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 64px 0 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 36px;
+      align-items: center;
+      min-height: 74vh;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 10ch;
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 0 18px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .button[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .note {
+      flex-basis: 100%;
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .mock {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 20px 70px rgb(0 0 0 / 14%);
+      overflow: hidden;
+    }
+
+    .mock header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .row strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .row span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .bar {
+      height: 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent), transparent 72%);
+      overflow: hidden;
+    }
+
+    .bar::before {
+      content: "";
+      display: block;
+      width: var(--value);
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .mini-eq {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 58px;
+    }
+
+    .mini-eq span {
+      display: block;
+      width: 7px;
+      height: 42px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent), transparent 72%);
+      position: relative;
+    }
+
+    .mini-eq span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: var(--knob);
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ink);
+      transform: translate(-50%, -50%);
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+    }
+
+    .product-shot {
+      margin: 18px 0 0;
+    }
+
+    .product-gallery {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .product-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 16px 46px rgb(0 0 0 / 14%);
+    }
+
+    .product-shot figcaption {
+      max-width: 720px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    @media (min-width: 820px) {
+      .product-gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 0.94em;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 28px, 940px);
+        padding-top: 34px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 54px;
+      }
+
+      .intro {
+        font-size: 18px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>AudioBar</h1>
+        <p class="intro">
+          Adjust app playback and macOS alert volume from your menu bar.
+          AudioBar provides source mute, L/R balance, mono or stereo playback,
+          and manual EQ with presets and settings for each output device.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://apps.apple.com/nl/app/audiobar-volume-mixer-eq/id6779122908">View on the Mac App Store</a>
+          <span class="note">For macOS 14.2 or newer.</span>
+        </div>
+      </div>
+
+      <div class="mock" aria-label="AudioBar interface preview">
+        <header><span class="dot"></span> AudioBar</header>
+        <div class="row">
+          <div><strong>YouTube</strong><span>Volume + mute</span></div>
+          <div class="bar" style="--value: 86%"></div>
+        </div>
+        <div class="row">
+          <div><strong>Music</strong><span>Mono / stereo</span></div>
+          <div class="bar" style="--value: 62%"></div>
+        </div>
+        <div class="row">
+          <div><strong>EQ Route</strong><span>Custom 11-band tune</span></div>
+          <div class="mini-eq" aria-hidden="true">
+            <span style="--knob: 24%"></span>
+            <span style="--knob: 16%"></span>
+            <span style="--knob: 34%"></span>
+            <span style="--knob: 52%"></span>
+            <span style="--knob: 46%"></span>
+            <span style="--knob: 30%"></span>
+            <span style="--knob: 40%"></span>
+            <span style="--knob: 38%"></span>
+            <span style="--knob: 28%"></span>
+            <span style="--knob: 35%"></span>
+            <span style="--knob: 22%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>What It Does</h2>
+      <ul>
+        <li>Mixes active audio sources with per-source volume, quick mute, L/R balance, and mono/stereo controls.</li>
+        <li>Separates app playback controls from the shared macOS notification volume. Alerts &amp; Sounds affects all apps.</li>
+        <li>Shows the live system stream meter, keeps recently audible sources visible, and restores hidden rows from the footer.</li>
+        <li>Applies a custom vertical 11-band EQ to routed Mac sound with preamp, presets, reset, accent fills, and a visible 0 dB baseline.</li>
+        <li>Selects connected system outputs and shows when a source control is pending or unavailable.</li>
+        <li>Music and Video are explicit modes; AudioBar does not switch EQ automatically or use Adaptive Bass. The App Store edition also omits browser scripts, keyboard automation, and BPM analysis.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>App Store screenshots</h2>
+      <div class="product-gallery">
+        <figure class="product-shot">
+          <img src="assets/overview.jpg" width="800" height="500" loading="lazy" alt="The AudioBar menu with current audio sources and equalizer controls.">
+        </figure>
+        <figure class="product-shot">
+          <img src="assets/volume-mixer.jpg" width="800" height="500" loading="lazy" alt="AudioBar playback controls, including per-source volume and balance.">
+        </figure>
+        <figure class="product-shot">
+          <img src="assets/equalizer.jpg" width="800" height="500" loading="lazy" alt="AudioBar equalizer with frequency sliders and presets.">
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Install Notes</h2>
+      <ul>
+        <li>Requires macOS 14.2 or newer.</li>
+        <li>Install AudioBar from the Mac App Store.</li>
+        <li>Use the footer permission button to revisit required macOS permissions when a control needs them.</li>
+        <li>The App Store edition may ask for system audio capture permission. Source controls pause during microphone use to preserve call audio; unsupported channel layouts use native playback.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Support</h2>
+      <ul>
+        <li><a href="support.html">AudioBar Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
